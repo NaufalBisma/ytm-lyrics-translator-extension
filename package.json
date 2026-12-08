@@ -1,0 +1,19 @@
+{
+  "name": "ytm-lyrics-translator-romanizer",
+  "version": "1.0.0",
+  "description": "Chrome MV3 extension for YouTube Music real-time lyrics translation and romanization",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build:vendor": "node scripts/build-vendor.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "hangul-romanization": "^1.0.1",
+    "kuromoji": "^0.1.2",
+    "pinyin-pro": "^3.29.5",
+    "transliteration": "^2.7.0",
+    "wanakana": "^5.3.1"
+  }
+}

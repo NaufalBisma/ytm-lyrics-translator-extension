@@ -1,0 +1,269 @@
+/* ==========================================================================
+   YT Music Lyrics Translator & Romanizer — Styles
+   Subtle visual hierarchy for romanization & translation, mobile-style live
+   synced lyrics, player-bar Miniplayer button, and PiP launch fallback prompt.
+   ========================================================================== */
+
+/* Wrapper for static (unsynced) lyric lines */
+.ytml-line-wrapper {
+  display: block;
+  margin-bottom: 0.45em;
+  line-height: 1.45;
+}
+
+.ytml-original-line {
+  display: block;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Stanza spacer for static lyrics */
+.ytml-stanza-spacer {
+  height: 0.9em;
+}
+
+/* Sub-line container (romanization + translation) directly below the original line */
+.ytml-sub-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 3px;
+  pointer-events: none; /* Allow clicks to pass through to lyric lines for seeking */
+  user-select: text;
+}
+
+/* Romanization: slightly smaller, softer opacity, subtle italic */
+.ytml-romanization {
+  font-size: 0.78em;
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.58);
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+/* Translation: distinct soft blue tint to distinguish from romanization */
+.ytml-translation {
+  font-size: 0.8em;
+  font-weight: 400;
+  line-height: 1.38;
+  color: rgba(186, 214, 255, 0.74);
+  font-style: normal;
+}
+
+/* Native YouTube Music synced lyrics compatibility */
+.ytml-synced-line-host {
+  display: flex;
+  flex-direction: column;
+}
+
+.ytml-synced-line-host .ytml-sub-container {
+  margin-top: 4px;
+  margin-bottom: 2px;
+  opacity: 0.88;
+  transition: opacity 0.2s ease;
+}
+
+.ytml-synced-line-host[is-active] .ytml-romanization,
+.ytml-synced-line-host[active] .ytml-romanization,
+.ytml-synced-line-host.active .ytml-romanization,
+.ytml-synced-line-host[aria-current="true"] .ytml-romanization {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ytml-synced-line-host[is-active] .ytml-translation,
+.ytml-synced-line-host[active] .ytml-translation,
+.ytml-synced-line-host.active .ytml-translation,
+.ytml-synced-line-host[aria-current="true"] .ytml-translation {
+  color: rgba(196, 224, 255, 0.88);
+}
+
+/* Small debug badge (only visible when debugMode is enabled) */
+.ytml-debug-meta {
+  font-size: 0.65em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ==========================================================================
+   Mobile-Style Live Synced Lyrics inside YouTube Music Lyrics Panel
+   ========================================================================== */
+
+.ytml-live-lyrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 0 48px;
+}
+
+.ytml-hidden-by-fallback {
+  display: none !important;
+}
+
+.ytml-fallback-lyrics-host {
+  padding: 16px 24px 56px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ytml-source-banner {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.01em;
+}
+
+.ytml-live-line {
+  padding: 7px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  opacity: 0.48;
+  transform-origin: left center;
+  transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+}
+
+.ytml-live-line:hover {
+  opacity: 0.85;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.ytml-live-line.ytml-live-past {
+  opacity: 0.34;
+}
+
+.ytml-live-line.ytml-live-active {
+  opacity: 1 !important;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #ff4e6a;
+  transform: scale(1.02);
+}
+
+.ytml-live-original {
+  font-size: 1.06em;
+  font-weight: 600;
+  line-height: 1.42;
+  color: #ffffff;
+}
+
+.ytml-live-line.ytml-live-active .ytml-romanization {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ytml-live-line.ytml-live-active .ytml-translation {
+  color: rgba(196, 224, 255, 0.94);
+}
+
+/* ==========================================================================
+   Miniplayer (Picture-in-Picture) Button in YouTube Music Player Bar
+   ========================================================================== */
+
+.ytml-playerbar-pip-btn {
+  width: 36px;
+  height: 36px;
+  margin: 0 4px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.ytml-playerbar-pip-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ytml-playerbar-pip-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.ytml-playerbar-pip-btn:active {
+  transform: scale(0.92);
+}
+
+.ytml-playerbar-pip-btn.is-open {
+  color: #ff2a4b;
+  background-color: rgba(255, 0, 51, 0.16);
+}
+
+/* 1-click PiP launcher fallback pill if Chrome blocks toolbar user activation */
+.ytml-pip-launch-prompt {
+  position: fixed;
+  right: 18px;
+  bottom: 92px;
+  z-index: 2147483640;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px 5px 10px;
+  border-radius: 999px;
+  background: rgba(16, 16, 20, 0.94);
+  border: 1px solid rgba(255, 0, 51, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(14px);
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ytml-pip-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 999px;
+  background: #ff0033;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.ytml-pip-launch-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ytml-pip-launch-btn:hover {
+  background: #e0002d;
+}
+
+.ytml-pip-launch-btn:active {
+  transform: scale(0.96);
+}
+
+.ytml-pip-launch-close {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ytml-pip-launch-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Music Lyrics Translator &amp; Romanizer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <main class="popup-root">
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="Logo" class="brand-icon" />
+        <div>
+          <h1>YTM Lyrics Helper</h1>
+          <p class="subtitle">Real-time Translation &amp; Romanization</p>
+        </div>
+      </div>
+      <span class="status-dot" id="status-dot" title="Service worker status"></span>
+    </header>
+
+    <form id="settings-form" class="settings-form" autocomplete="off">
+      <!-- Core Feature Toggles -->
+      <section class="card">
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <span class="label-title">Lyrics Translation</span>
+            <span class="label-desc">Automatically skips English &amp; Indonesian lyrics</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enable-translation" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <span class="label-title">Local Romanization</span>
+            <span class="label-desc">Japanese (Romaji), Korean (Romaja), Mandarin (Pinyin), etc.</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enable-romanization" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <span class="label-title">Live Sync Lyrics</span>
+            <span class="label-desc">Real-time line highlight &amp; click any line to seek</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enable-live-sync" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <span class="label-title">External Lyrics Fallback</span>
+            <span class="label-desc">Apple Music, Spotify, LRCLIB, NetEase, YouTube CC, Genius, KapanLagi</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enable-external-lyrics" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Language & Translation Provider Settings -->
+      <section class="card" id="translation-options-card">
+        <div class="field">
+          <label for="target-language">Target Translation Language</label>
+          <select id="target-language">
+            <option value="en">English (Default)</option>
+            <option value="id">Indonesian (Bahasa Indonesia)</option>
+            <option value="ja">Japanese (日本語)</option>
+            <option value="ko">Korean (한국어)</option>
+            <option value="zh-CN">Chinese Simplified (简体中文)</option>
+            <option value="es">Spanish (Español)</option>
+            <option value="fr">French (Français)</option>
+            <option value="de">German (Deutsch)</option>
+            <option value="ar">Arabic (العربية)</option>
+            <option value="ru">Russian (Русский)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="provider">Translation Provider</label>
+          <select id="provider">
+            <option value="google">Google Translate (Free — Default)</option>
+            <option value="deepl">DeepL API (API Key Required)</option>
+            <option value="libretranslate">LibreTranslate (Public / Self-hosted)</option>
+          </select>
+        </div>
+
+        <!-- DeepL Configuration -->
+        <div id="deepl-config" class="provider-config hidden">
+          <div class="field">
+            <label for="deepl-api-key">DeepL API Key</label>
+            <div class="input-with-btn">
+              <input type="password" id="deepl-api-key" placeholder="e.g. xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx" />
+              <button type="button" class="icon-btn" id="toggle-deepl-key" title="Show/hide API key">
+                👁
+              </button>
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="deepl-use-pro" />
+            <span>Use DeepL Pro endpoint (non-:fx)</span>
+          </label>
+        </div>
+
+        <!-- LibreTranslate Configuration -->
+        <div id="libre-config" class="provider-config hidden">
+          <div class="field">
+            <label for="libre-url">LibreTranslate Server URL</label>
+            <input type="url" id="libre-url" placeholder="https://libretranslate.com" />
+          </div>
+          <div class="field">
+            <label for="libre-api-key">API Key (Optional)</label>
+            <input type="password" id="libre-api-key" placeholder="Leave blank if not required by server" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="save-btn">Save Settings</button>
+      </section>
+
+      <!-- Cache & Debug Mode -->
+      <section class="card">
+        <div class="cache-row">
+          <div>
+            <span class="label-title">Translation Cache</span>
+            <span class="label-desc" id="cache-stats">Loading cache stats...</span>
+          </div>
+          <button type="button" class="btn-secondary" id="clear-cache-btn">Clear</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="toggle-row compact">
+          <div class="toggle-info">
+            <span class="label-title">Language Detection Debug</span>
+            <span class="label-desc">Show detected language tags below untranslated lines</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="debug-mode" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+    </form>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="popup.js" type="module"></script>
+</body>
+
+</html>
